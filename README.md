@@ -70,9 +70,8 @@ joes_good_months <- run_good_months_scenario(
 
 Animates the 7-day circular rolling mean of daily comfort desirability across all 365 calendar days (`15 fps`), illustrating the seasonal northward expansion and southward retreat of comfortable weather across CONUS.
 
-<video src="assets/example_animate_comfort.mp4" controls muted loop autoplay width="100%">
+https://github.com/user-attachments/assets/10d30035-4182-4813-99d0-4df1aa29ce18
 
-</video>
 
 ``` r
 source("04_animate_comfort_maps.R")
