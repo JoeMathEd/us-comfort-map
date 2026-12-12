@@ -1,0 +1,22 @@
+# R & RStudio artifacts
+.RData
+.Rhistory
+.Rproj.user/
+
+# Large data, caches & HPC logs
+data/
+tigris_cache/
+logs/
+*.rds
+*.qs2
+*.tif
+*.nc
+
+# Rendered media outputs (keep code reproducible, regenerate media locally/HPC)
+*.png
+*.mp4
+
+# Scratch / legacy scripts & OS files
+archived/
+Thumbs.db
+.DS_Store
