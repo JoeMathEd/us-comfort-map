@@ -20,3 +20,8 @@ logs/
 archived/
 Thumbs.db
 .DS_Store
+
+# Allow showcase media in README
+!assets/
+!assets/*.png
+!assets/*.mp4
