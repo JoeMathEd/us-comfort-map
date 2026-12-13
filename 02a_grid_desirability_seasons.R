@@ -626,7 +626,8 @@ summarize_grid_seasonal_desirability <- function(
     names(r_seasons_wgs84) <- season_levels
     
     states_albers_vect <- vect(states_sf)
-    r_albers <- project(r_seasons_wgs84, "EPSG:5070", res = 4000, method = "bilinear") |>
+    r_albers <- project(r_seasons_wgs84, "EPSG:5070", res = 4000, 
+                        method = "bilinear", threads = TRUE) |>
       mask(states_albers_vect)
     names(r_albers) <- season_levels
     

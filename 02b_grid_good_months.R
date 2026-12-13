@@ -680,7 +680,8 @@ summarize_grid_good_months <- function(
     names(r_months_wgs84) <- month.abb
     
     states_albers_vect <- vect(states_sf)
-    r_months_albers <- project(r_months_wgs84, "EPSG:5070", res = 4000, method = "bilinear") |>
+    r_months_albers <- project(r_months_wgs84, "EPSG:5070", res = 4000, 
+                               method = "bilinear", threads = TRUE) |>
       mask(states_albers_vect)
     names(r_months_albers) <- month.abb
     

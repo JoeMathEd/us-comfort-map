@@ -12,7 +12,7 @@ local_cache_root <- if (on_borah) {
   "C:/Users/joechampion/Documents/temp/us-comfort-map-cache"
 }
 
-user_lib <- file.path("/bsuscratch", Sys.getenv("USER"), "R/library")
+user_lib <- file.path("/bsuscratch", Sys.getenv("USER"), "R_libs")
 if (on_borah && dir.exists(user_lib)) {
   .libPaths(c(user_lib, .libPaths()))
 }
@@ -638,14 +638,20 @@ summarize_grid_doy_desirability <- function(
     gc(verbose = FALSE)
     
     states_albers_vect <- vect(states_sf)
-    r_doy_albers <- project(r_doy_wgs84, "EPSG:5070", res = 4000, method = "bilinear") |>
+    r_doy_albers <- project(r_doy_wgs84, "EPSG:5070", res = 4000, method = "bilinear", threads = TRUE) |>
       mask(states_albers_vect)
     names(r_doy_albers) <- doy_names
     rm(r_doy_wgs84)
     gc(verbose = FALSE)
     
     # Save compressed Float32 GeoTIFF (~150 MB instead of ~1.2 GB)
-    writeRaster(r_doy_albers, cache_tif, overwrite = TRUE, datatype = "FLT4S", gdal = c("COMPRESS=ZSTD", "PREDICTOR=3"))
+    writeRaster(
+      r_doy_albers,
+      cache_tif,
+      overwrite = TRUE,
+      datatype = "FLT4S",
+      gdal = c("COMPRESS=ZSTD", "PREDICTOR=3", "NUM_THREADS=ALL_CPUS")
+    )
     log_msg(sprintf("Cached 365-day 4 km raster stack in %.1fs: %s", (proc.time() - t_proj)["elapsed"], cache_tif))
   }
   
@@ -859,7 +865,7 @@ build_grid_doy_animation <- function(
     dir.create(stage_dir, recursive = TRUE, showWarnings = FALSE)
     file.copy(frame_files, stage_dir, overwrite = TRUE)
     cmd <- sprintf(
-      'ffmpeg -y -framerate %d -i "%s/frame_%%03d.png" -c:v libx264 -pix_fmt yuv420p "%s"',
+      'ffmpeg -y -framerate %d -i "%s/frame_%%03d.png" -c:v mpeg4 -q:v 3 -pix_fmt yuv420p "%s"',
       as.integer(fps), stage_dir, out_mp4
     )
     writeLines(cmd, file.path(stage_dir, "encode_cmd.txt"))
