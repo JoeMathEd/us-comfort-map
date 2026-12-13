@@ -17,6 +17,7 @@ module load apptainer/1.2.5
 REPO_DIR="/bsuhome/${USER}/us-comfort-map"
 SIF_IMAGE="/bsuscratch/${USER}/containers/rocker_geospatial.sif"
 export R_LIBS_USER="/bsuscratch/${USER}/R_libs"
+export APPTAINERENV_R_LIBS_USER="/bsuscratch/${USER}/R_libs"
 
 mkdir -p "${REPO_DIR}/logs"
 cd "${REPO_DIR}"

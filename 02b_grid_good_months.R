@@ -12,7 +12,7 @@ local_cache_root <- if (on_borah) {
   "C:/Users/joechampion/Documents/temp/us-comfort-map-cache"
 }
 
-user_lib <- file.path("/bsuscratch", Sys.getenv("USER"), "R/library")
+user_lib <- file.path("/bsuscratch", Sys.getenv("USER"), "R_libs")
 if (on_borah && dir.exists(user_lib)) {
   .libPaths(c(user_lib, .libPaths()))
 }
