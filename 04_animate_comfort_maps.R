@@ -835,7 +835,7 @@ build_grid_doy_animation <- function(
     )
     
     gtable_frame <- ggplot_gtable(gb)
-    agg_png(frame_files[d], width = 1280, height = 900, res = 120, background = "white")
+    png(frame_files[d], width = 1280, height = 900, res = 120, bg = "white", type = "cairo")
     grid.draw(gtable_frame)
     dev.off()
     
@@ -865,7 +865,7 @@ build_grid_doy_animation <- function(
     dir.create(stage_dir, recursive = TRUE, showWarnings = FALSE)
     file.copy(frame_files, stage_dir, overwrite = TRUE)
     cmd <- sprintf(
-      'ffmpeg -y -framerate %d -i "%s/frame_%%03d.png" -vf "pad=ceil(iw/16)*16:ceil(ih/16)*16:color=white" -c:v mpeg4 -q:v 3 -pix_fmt yuv420p "%s"',
+      'ffmpeg -y -framerate %d -i "%s/frame_%%03d.png" -vf "format=rgb24,format=yuv420p" -c:v mpeg4 -b:v 4M "%s"',
       as.integer(fps), stage_dir, out_mp4
     )
     writeLines(cmd, file.path(stage_dir, "encode_cmd.txt"))
