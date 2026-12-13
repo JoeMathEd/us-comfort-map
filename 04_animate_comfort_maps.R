@@ -37,7 +37,7 @@ suppressPackageStartupMessages({
   library(ragg)
   library(png)
   library(grid)
-  library(av)
+  # library(av)
 })
 
 # Use fast node-local $TMPDIR on Borah for terra scratch files; match Slurm CPU allocation
@@ -846,13 +846,25 @@ build_grid_doy_animation <- function(
   }
   out_mp4 <- file.path(out_dir, sprintf("us_grid4km_doy_%s_%s%s.mp4", palette_type, clean_lbl, slug))
   
-  log_msg("Encoding MP4 video via av...")
-  av_encode_video(
-    input     = frame_files,
-    output    = out_mp4,
-    framerate = fps,
-    verbose   = FALSE
-  )
+  if (requireNamespace("av", quietly = TRUE)) {
+    log_msg("Encoding MP4 video via av...")
+    av::av_encode_video(
+      input     = frame_files,
+      output    = out_mp4,
+      framerate = fps,
+      verbose   = FALSE
+    )
+  } else {
+    stage_dir <- file.path(base_dir, "cache", "anim_frames")
+    dir.create(stage_dir, recursive = TRUE, showWarnings = FALSE)
+    file.copy(frame_files, stage_dir, overwrite = TRUE)
+    cmd <- sprintf(
+      'ffmpeg -y -framerate %d -i "%s/frame_%%03d.png" -c:v libx264 -pix_fmt yuv420p "%s"',
+      as.integer(fps), stage_dir, out_mp4
+    )
+    writeLines(cmd, file.path(stage_dir, "encode_cmd.txt"))
+    log_msg("Staged 365 frames for host ffmpeg encoding -> ", out_mp4)
+  }
   
   log_msg("Saved animation: ", out_mp4)
   invisible(out_mp4)

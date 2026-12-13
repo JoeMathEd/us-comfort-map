@@ -5,7 +5,7 @@ source("02b_grid_good_months.R")
 # 1. Baseline with Dew Point & 60% Good-Month Cutoff
 good_months_baseline <- run_good_months_scenario(
   good_month_cutoff = 60,
-  scenario_label    = "Holiday Climate Index Preferences, 2016"
+  scenario_label    = "Holiday Climate Index Preferences"
 )
 
 # 2. Joe's Preferences (with ±8°F seasonal shift)
