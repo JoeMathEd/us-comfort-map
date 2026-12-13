@@ -18,7 +18,7 @@ module load ffmpeg/8.0/gcc/12.1.0
 REPO_DIR="/bsuhome/${USER}/us-comfort-map"
 SIF_IMAGE="/bsuscratch/${USER}/containers/rocker_geospatial.sif"
 export R_LIBS_USER="/bsuscratch/${USER}/R_libs"
-export APPTAINERENV_R_LIBS_USER="/bsuscratch/${USER}/R_libs"
+export APPTAINERENV_R_LIBS="/bsuscratch/${USER}/R_libs"
 export OMP_NUM_THREADS=1
 export GDAL_NUM_THREADS=1
 
