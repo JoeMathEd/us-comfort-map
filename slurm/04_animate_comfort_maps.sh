@@ -13,7 +13,6 @@ set -euo pipefail
 
 module purge
 module load apptainer/1.2.5
-module load ffmpeg/8.0/gcc/12.1.0
 
 REPO_DIR="/bsuhome/${USER}/us-comfort-map"
 SIF_IMAGE="/bsuscratch/${USER}/containers/rocker_geospatial.sif"

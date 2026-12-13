@@ -864,9 +864,16 @@ build_grid_doy_animation <- function(
     stage_dir <- file.path(base_dir, "cache", "anim_frames")
     dir.create(stage_dir, recursive = TRUE, showWarnings = FALSE)
     file.copy(frame_files, stage_dir, overwrite = TRUE)
+    
+    
+    ffmpeg_bin <- if (file.exists("/bsuscratch/joechampion/bin/ffmpeg")) {
+      "/bsuscratch/joechampion/bin/ffmpeg"
+    } else {
+      "ffmpeg"
+    }
     cmd <- sprintf(
-      'ffmpeg -y -framerate %d -i "%s/frame_%%03d.png" -vf "format=rgb24,format=yuv420p" -c:v mpeg4 -b:v 4M "%s"',
-      as.integer(fps), stage_dir, out_mp4
+      '"%s" -y -framerate %d -i "%s/frame_%%03d.png" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "%s"',
+      ffmpeg_bin, as.integer(fps), stage_dir, out_mp4
     )
     writeLines(cmd, file.path(stage_dir, "encode_cmd.txt"))
     log_msg("Staged 365 frames for host ffmpeg encoding -> ", out_mp4)
