@@ -18,6 +18,8 @@ REPO_DIR="/bsuhome/${USER}/us-comfort-map"
 SIF_IMAGE="/bsuscratch/${USER}/containers/rocker_geospatial.sif"
 export R_LIBS_USER="/bsuscratch/${USER}/R_libs"
 export APPTAINERENV_R_LIBS_USER="/bsuscratch/${USER}/R_libs"
+export OMP_NUM_THREADS=1
+export GDAL_NUM_THREADS=1
 
 mkdir -p "${REPO_DIR}/logs"
 cd "${REPO_DIR}"
